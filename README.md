@@ -10,41 +10,41 @@ Instead of rule-based alerts, Synapse **reasons** about disruptions, **orchestra
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                  Streamlit UI (streamlit_app.py)          │
+│                  Streamlit UI (streamlit_app.py)         │
 │   Home page  ·  Scenario Playground  ·  Evidence tab     │
 │   Driver Map  ·  GrabExpress tab  ·  GrabCar tab         │
 └────────────────────────┬─────────────────────────────────┘
                          │
 ┌────────────────────────▼─────────────────────────────────┐
-│               Agent Core (src/agent/agent_core.py)        │
-│                                                           │
-│  ┌─────────┐   ┌─────────┐   ┌──────────┐   ┌─────────┐ │
-│  │ PERCEIVE│──▶│  PLAN   │──▶│ EXECUTE  │──▶│ REFLECT │ │
-│  │scenario │   │LLM picks│   │tools run │   │LLM      │ │
+│               Agent Core (src/agent/agent_core.py)       │
+│                                                          │
+│  ┌─────────┐   ┌─────────┐   ┌──────────┐   ┌─────────┐  │
+│  │ PERCEIVE│──▶│  PLAN   │──▶│ EXECUTE │──▶│ REFLECT │ │
+│  │scenario │   │LLM picks│   │tools run │   │LLM       │ │
 │  │  input  │   │actions  │   │sequentially  │reviews & │ │
-│  └─────────┘   └─────────┘   └──────────┘   │closes   │ │
-│                                              └─────────┘ │
+│  └─────────┘   └─────────┘   └──────────┘   │closes    │ │
+│                                             └─────────┘  │
 │  ToolRegistry: typed params, descriptions, introspection │
 └────────────────────────┬─────────────────────────────────┘
                          │ calls registered tools
 ┌────────────────────────▼─────────────────────────────────┐
-│                    Tool Layer (src/tools/)                 │
+│                    Tool Layer (src/tools/)                │
 │                                                           │
 │  driver_tools.py     — reroute, assign task, alt routes   │
 │  merchant_tools.py   — status, nearby merchants           │
 │  customer_tools.py   — notify, suggest, vouchers          │
 │  mediation_tools.py  — evidence collect & analyze         │
 │  dispute_tools.py    — refund, penalize, exonerate        │
-│  express_tools.py    — recipient-unavailable workflow      │
-│  car_tools.py        — traffic-obstruction workflow        │
+│  express_tools.py    — recipient-unavailable workflow     │
+│  car_tools.py        — traffic-obstruction workflow       │
 │  tomtom_client.py    — routing, traffic, POI search       │
 └────────────────────────┬─────────────────────────────────┘
                          │
 ┌────────────────────────▼─────────────────────────────────┐
-│                LLM Provider (src/llm/)                    │
-│                                                           │
-│  GeminiProvider  ·  OpenAIProvider  ·  MockProvider        │
-│  FallbackProvider — auto-fallback to mock on errors       │
+│                LLM Provider (src/llm/)                   │
+│                                                          │
+│  GeminiProvider  ·  OpenAIProvider  ·  MockProvider      │
+│  FallbackProvider — auto-fallback to mock on errors      │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -177,7 +177,6 @@ The agent sends structured prompts and expects JSON responses:
   "final_thoughts": "Customer informed, alternatives ready."
 }
 ```
-
 ### Fallback Design
 
 Every layer has graceful degradation:
